@@ -360,6 +360,24 @@ body {
    Responsive
    ============================================= */
 
+/* =============================================
+   Footer
+   ============================================= */
+
+.site-footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
+}
+
+.footer-sep {
+  margin: 0 0.5rem;
+  opacity: 0.4;
+}
+
 /* Tablet: 2 columnas */
 @media (max-width: 900px) {
   .cards-grid {
