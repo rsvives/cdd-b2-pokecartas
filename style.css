@@ -361,21 +361,33 @@ body {
    ============================================= */
 
 /* =============================================
-   Footer
+   Barra académica superior fija
    ============================================= */
 
-.site-footer {
+.academic-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 25, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 203, 5, 0.25);
   text-align: center;
-  margin-top: 3rem;
-  padding: 1rem;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.45);
-  letter-spacing: 0.5px;
+  padding: 0.45rem 1rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.4px;
 }
 
-.footer-sep {
+.academic-sep {
   margin: 0 0.5rem;
-  opacity: 0.4;
+  opacity: 0.35;
+}
+
+/* Compensa el espacio ocupado por la barra fija */
+body {
+  padding-top: 3.5rem;
 }
 
 /* Tablet: 2 columnas */
