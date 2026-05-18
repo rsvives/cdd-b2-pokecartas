@@ -1,0 +1,373 @@
+/* =============================================
+   Fuentes y reset base
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #1a1a2e;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(120, 40, 200, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(40, 80, 200, 0.15) 0%, transparent 50%);
+  font-family: 'Roboto', sans-serif;
+  color: #f0f0f0;
+  padding: 2rem 1rem;
+}
+
+/* =============================================
+   Cabecera y controles
+   ============================================= */
+
+.site-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.site-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  color: #ffcb05;
+  text-shadow:
+    3px 3px 0 #3d7dca,
+    -1px -1px 0 #003a70;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Botón regenerar */
+.btn-regenerate {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  padding: 0.75rem 1.5rem;
+  background: #ffcb05;
+  color: #003a70;
+  border: 3px solid #003a70;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 4px 4px 0 #003a70;
+  letter-spacing: 1px;
+}
+
+.btn-regenerate:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #003a70;
+}
+
+.btn-regenerate:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #003a70;
+}
+
+.btn-regenerate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Checkbox forzar shiny */
+.shiny-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.shiny-label input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+  accent-color: #ffcb05;
+}
+
+.shiny-label-text {
+  color: #ffe066;
+  text-shadow: 0 0 8px #ffcb05;
+}
+
+/* =============================================
+   Grid de cartas
+   ============================================= */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   Carta base
+   ============================================= */
+
+.pokemon-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 1.25rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 340px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+
+  /* El color de fondo se aplica via JS con CSS custom properties */
+  background: linear-gradient(
+    150deg,
+    var(--type-color-1, #888) 0%,
+    var(--type-color-2, #666) 100%
+  );
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.pokemon-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Overlay semitransparente para mejorar legibilidad del texto */
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* =============================================
+   Carta SHINY — estilos especiales
+   ============================================= */
+
+.pokemon-card.shiny {
+  border: 3px solid #ffd700;
+  box-shadow:
+    0 0 15px #ffd700,
+    0 0 40px rgba(255, 215, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: shiny-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes shiny-pulse {
+  0%, 100% { box-shadow: 0 0 15px #ffd700, 0 0 40px rgba(255,215,0,0.3), 0 8px 24px rgba(0,0,0,0.5); }
+  50%       { box-shadow: 0 0 25px #ffd700, 0 0 70px rgba(255,215,0,0.6), 0 8px 24px rgba(0,0,0,0.5); }
+}
+
+/* Badge shiny en esquina superior derecha */
+.shiny-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 1.3rem;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px #ffd700);
+  animation: spin-badge 3s linear infinite;
+}
+
+@keyframes spin-badge {
+  0%   { transform: rotate(0deg) scale(1);   }
+  50%  { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1);  }
+}
+
+/* =============================================
+   Contenido de la carta
+   ============================================= */
+
+/* Número de ID */
+.card-id {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  align-self: flex-start;
+  z-index: 1;
+}
+
+/* Nombre del Pokémon */
+.card-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  text-transform: capitalize;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  z-index: 1;
+}
+
+/* Sprite */
+.card-sprite {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5));
+  z-index: 1;
+  /* Sin animación en normal; animación sutil en hover */
+  transition: transform 0.3s;
+}
+
+.pokemon-card:hover .card-sprite {
+  transform: scale(1.15);
+}
+
+/* Tipos */
+.card-types {
+  display: flex;
+  gap: 0.4rem;
+  z-index: 1;
+}
+
+.type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  text-transform: capitalize;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.5px;
+}
+
+/* Separador decorativo */
+.card-divider {
+  width: 80%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 1;
+}
+
+/* Stats (HP) */
+.card-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  z-index: 1;
+  width: 100%;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 90%;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  height: 7px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #fff;
+  /* El ancho se aplica inline desde JS (0-100%, max stat ≈ 255) */
+  transition: width 0.6s ease;
+}
+
+.stat-value {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  width: 28px;
+  flex-shrink: 0;
+}
+
+/* Abilities */
+.card-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  z-index: 1;
+}
+
+.ability-badge {
+  font-size: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* =============================================
+   Skeleton / Estado de carga
+   ============================================= */
+
+.pokemon-card.loading {
+  background: linear-gradient(150deg, #2a2a4a, #1e1e3a);
+  border-color: rgba(255,255,255,0.1);
+  pointer-events: none;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-id    { width: 50px; height: 12px; }
+.skeleton-name  { width: 110px; height: 14px; margin: 0.2rem 0; }
+.skeleton-img   { width: 96px; height: 96px; border-radius: 50%; }
+.skeleton-type  { width: 70px; height: 22px; border-radius: 20px; }
+.skeleton-stat  { width: 90%; height: 7px; }
+.skeleton-ab    { width: 80px; height: 18px; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* =============================================
+   Responsive
+   ============================================= */
+
+@media (max-width: 500px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .pokemon-card {
+    min-height: 280px;
+    padding: 1rem 0.75rem;
+  }
+}
