@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéCartas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="site-title">PokéCartas</h1>
+
+    <div class="controls">
+      <!-- Botón principal para regenerar las 6 cartas -->
+      <button id="regenerate-btn" class="btn-regenerate">
+        ↺ Regenerar cartas
+      </button>
+
+      <!-- Checkbox para forzar modo shiny en todas las cartas (útil para demo) -->
+      <label class="shiny-label" title="Fuerza que todas las cartas sean shiny">
+        <input type="checkbox" id="force-shiny" />
+        <span class="shiny-label-text">✨ Forzar Shiny</span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- Las cartas se inyectan aquí desde app.js -->
+    <div id="cards-container" class="cards-grid"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
